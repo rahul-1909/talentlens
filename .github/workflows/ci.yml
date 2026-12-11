@@ -78,7 +78,7 @@ jobs:
       - name: Build the image
         run: docker build -t talentlens-${{ matrix.app }}:ci ${{ matrix.app }}
       - name: Scan the image for known vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: talentlens-${{ matrix.app }}:ci
           severity: CRITICAL,HIGH
