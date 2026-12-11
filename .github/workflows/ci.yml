@@ -31,7 +31,7 @@ jobs:
       TL_TEST_PG_URL: postgresql+psycopg://postgres:postgres@localhost:5432/talentlens_test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "${{ matrix.python }}" }
       - run: pip install -e "backend[server,dev]"
       - name: Lint (includes bandit-style security rules via ruff S)
@@ -57,7 +57,7 @@ jobs:
         run: npm audit --audit-level=high
       - name: Typecheck and production build
         run: npx next typegen && npm run typecheck && npm run build
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: End-to-end tests (real API, production build, Chromium)
         run: |
