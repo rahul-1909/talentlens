@@ -16,7 +16,13 @@ export async function POST(req: Request) {
   const headers: Record<string, string> = { "content-type": "application/x-www-form-urlencoded" };
   // The API rate-limits logins per client IP: pass the real one through.
   const ip = clientIp(req.headers.get("x-forwarded-for"));
-  if (ip) headers["x-forwarded-for"] = ip;
+  if (ip) {
+    headers["x-forwarded-for"] = ip; // private deployments: uvicorn trusts the web app
+    // Public API hosts (e.g. Render): the API only believes an IP vouched for with the
+    // secret shared between the two services.
+    const key = process.env.TL_PROXY_SECRET;
+    if (key) Object.assign(headers, { "x-tl-client-ip": ip, "x-tl-proxy-key": key });
+  }
 
   const r = await fetch(`${API_URL}/api/v1/auth/login`, { method: "POST", headers, body: form, cache: "no-store" });
   if (!r.ok) {

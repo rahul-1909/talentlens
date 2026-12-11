@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hmac
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -7,6 +8,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 
 from talentlens.api.deps import DB, Ctx, SettingsDep, current_ctx
 from talentlens.api.schemas import RefreshIn, TokenOut, UserOut
+from talentlens.config import Settings
 from talentlens.db.session import bind_tenant
 from talentlens.observability import metrics
 from talentlens.security import auth
@@ -15,7 +17,23 @@ from talentlens.services import audit
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-def _client_ip(request: Request) -> str:
+def _client_ip(request: Request, settings: Settings) -> str:
+    """The address per-IP limits count. Never a value the client fully controls."""
+    secret = settings.proxy_secret.get_secret_value() if settings.proxy_secret else ""
+    forwarded_by_web = request.headers.get("x-tl-client-ip", "")
+    if (
+        secret
+        and forwarded_by_web
+        and hmac.compare_digest(request.headers.get("x-tl-proxy-key", ""), secret)
+    ):
+        return forwarded_by_web[:64]
+    hops = settings.trusted_proxy_hops
+    if hops > 0:
+        parts = [
+            p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()
+        ]
+        if len(parts) >= hops:
+            return parts[-hops][:64]
     return request.client.host if request.client else "unknown"
 
 
@@ -30,7 +48,10 @@ def login(
     email = form.username.strip().lower()
     # Two keys: one stops guessing many passwords for one account, one stops one
     # address spraying many accounts.
-    if not (limiter.hit(f"login:acct:{email}") and limiter.hit(f"login:ip:{_client_ip(request)}")):
+    if not (
+        limiter.hit(f"login:acct:{email}")
+        and limiter.hit(f"login:ip:{_client_ip(request, settings)}")
+    ):
         metrics.LOGIN_FAILURES.labels("rate_limited").inc()
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many attempts, try later")
     try:

@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     refresh_token_days: int = 7
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
     max_upload_bytes: int = 50 * 1024 * 1024
-    storage_backend: Literal["local", "s3"] = "local"
+    storage_backend: Literal["local", "s3", "db"] = "local"
     storage_dir: str = "./.storage"
     s3_endpoint_url: str | None = None
     s3_bucket: str = "talentlens-resumes"
@@ -75,6 +75,11 @@ class Settings(BaseSettings):
     otel_endpoint: str | None = None  # OTLP/HTTP collector, e.g. http://jaeger:4318
     otel_service_name: str = "talentlens-api"
     redis_url: str | None = None  # shared rate limits across API replicas
+    # Client IP for per-IP limits when the API is reachable from the internet (e.g. Render):
+    # trust the web app's X-TL-Client-IP only with this shared secret, otherwise take the
+    # address our own proxies appended to X-Forwarded-For, counted from the right.
+    proxy_secret: SecretStr | None = None
+    trusted_proxy_hops: int = 0
 
     @model_validator(mode="after")
     def _prod_safety(self) -> Settings:
