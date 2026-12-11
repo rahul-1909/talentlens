@@ -1,0 +1,20 @@
+Priya Ivanova
+priya.ivanova@example.com | +1 555 862 8749 | linkedin.com/in/priyaivanova
+
+Summary
+Frontend Engineer with 6 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Tessellate | Jan 2023 - Present
+- Implemented the checkout flow using SCSS and Jest, for 7M monthly users
+- Implemented the checkout flow using Zustand and mobile-first, reducing costs by 52%
+- Led the checkout flow using WCAG and HTML, for 2M monthly users
+Frontend Engineer, Kitefin | Jan 2019 - Dec 2022
+- Re-architected the design system using GraphQL and Figma, reducing costs by 33%
+- Designed the checkout flow using TypeScript and React, for 5M monthly users
+
+Skills
+React, TypeScript, HTML, CSS, mobile-first, Zustand, Cypress, WCAG, GraphQL, Figma
+
+Education
+B.S. Computer Science, National University, 2015

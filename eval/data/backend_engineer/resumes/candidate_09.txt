@@ -1,0 +1,20 @@
+Lucas Mensah
+lucas.mensah@example.com | +1 555 508 7118 | linkedin.com/in/lucasmensah
+
+Summary
+Backend Engineer with 7 years of experience shipping production systems.
+
+Experience
+Backend Engineer, Quantia | Jan 2023 - Present
+- Designed the billing service using GitHub Actions and Redis, cutting p95 latency by 57%
+- Designed the billing service using Postgres and Python, reducing costs by 54%
+- Shipped the payment ledger using RESTful services, cutting p95 latency by 54%
+Backend Engineer, Quantia | Jan 2018 - Dec 2022
+- Owned the payment ledger using containerized and k8s, cutting p95 latency by 33%
+- Designed the billing service using AWS and schema design, serving 7M requests a day
+
+Skills
+Python, RESTful services, Postgres, schema design, containerized, k8s, GitHub Actions, Redis, AWS
+
+Education
+B.S. Computer Science, State University, 2015

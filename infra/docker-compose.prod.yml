@@ -1,0 +1,36 @@
+# Production overlay for a single host: HTTPS via Caddy (automatic Let's Encrypt), nothing
+# else reachable from outside.
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml #     --env-file .env up -d --build
+# Needs TL_DOMAIN in .env and DNS for it pointing at this host. See docs/DEPLOY.md.
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    environment:
+      TL_DOMAIN: ${TL_DOMAIN:?set TL_DOMAIN in .env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    restart: unless-stopped
+
+  web:
+    ports: !reset []            # only Caddy talks to the web app
+    environment:
+      TL_TRUSTED_PROXY_HOPS: "1"  # Caddy appends the real client IP
+    restart: unless-stopped
+
+  api:
+    ports: !reset []            # no public or host access to the API
+    restart: unless-stopped
+
+  worker: { restart: unless-stopped }
+  beat: { restart: unless-stopped }
+  postgres: { ports: !reset [], restart: unless-stopped }
+  redis: { ports: !reset [], restart: unless-stopped }
+  minio: { ports: !reset [], restart: unless-stopped }
+
+volumes:
+  caddy_data:
+  caddy_config:

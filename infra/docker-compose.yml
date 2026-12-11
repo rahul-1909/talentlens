@@ -1,0 +1,178 @@
+# Full local stack: `docker compose -f infra/docker-compose.yml --env-file .env up --build`
+# All ports are bound to localhost only. API docs: http://localhost:8000/docs
+# Metrics and tracing: add `--profile observability` for Prometheus (:9090),
+# Grafana (:3001, dashboard provisioned) and Jaeger (:16686).
+name: talentlens
+
+x-app: &app
+  build: { context: ../backend }
+  env_file: ../.env
+  environment: &app-env
+    TL_ENV: ${TL_ENV:-dev}
+    # The app role is not the table owner, so Postgres row-level security applies to it.
+    TL_DATABASE_URL: postgresql+psycopg://talentlens_api:${APP_DB_PASSWORD}@postgres:5432/talentlens
+    TL_BROKER_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    TL_STORAGE_BACKEND: s3
+    TL_S3_ENDPOINT_URL: http://minio:9000
+    TL_S3_BUCKET: talentlens-resumes
+    AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+    AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+    AWS_DEFAULT_REGION: us-east-1
+    TL_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/1   # rate limits shared by replicas
+    TL_METRICS_TOKEN: ${TL_METRICS_TOKEN:?set TL_METRICS_TOKEN in .env}
+    PROMETHEUS_MULTIPROC_DIR: /tmp/metrics   # merge metrics across worker processes
+    TL_OTEL_ENDPOINT: ${TL_OTEL_ENDPOINT:-}   # e.g. http://jaeger:4318 with the profile
+  read_only: true            # containers can't modify their own code
+  tmpfs: [/tmp, /tmp/metrics]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+    minio-setup: { condition: service_completed_successfully }
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: talentlens
+      POSTGRES_USER: talentlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talentlens"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: [miniodata:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 10
+
+  minio-setup:  # private bucket, created once
+    image: minio/mc:latest
+    depends_on: { minio: { condition: service_healthy } }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" &&
+        mc mb --ignore-existing local/talentlens-resumes &&
+        mc anonymous set none local/talentlens-resumes
+
+  migrate:  # schema changes run as the owner, once, before the app starts
+    build: { context: ../backend }
+    environment:
+      TL_DATABASE_URL: postgresql+psycopg://talentlens:${POSTGRES_PASSWORD}@postgres:5432/talentlens
+    entrypoint: ["alembic", "upgrade", "head"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  api:
+    <<: *app
+    # The web app is the only public entry point and passes the user's IP in
+    # X-Forwarded-For, so per-IP login limits see real users, not the web container. Trusting
+    # forwarded headers is safe only because the API is not reachable from outside: its
+    # host port is bound to localhost (for /docs) and in production it has no public ingress.
+    entrypoint: ["uvicorn", "talentlens.api.main:app", "--host", "0.0.0.0", "--port", "8000",
+                 "--proxy-headers", "--forwarded-allow-ips", "*", "--workers", "2"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz')"]
+      interval: 10s
+      retries: 5
+
+  web:  # Next.js app: the browser's only entry point; holds tokens in httpOnly cookies
+    build: { context: ../frontend }
+    environment:
+      TL_API_URL: http://api:8000
+      # Proxies in front of the web app that append to X-Forwarded-For. 0 here (browsers
+      # connect directly); docker-compose.prod.yml puts Caddy in front and sets 1.
+      TL_TRUSTED_PROXY_HOPS: ${TL_TRUSTED_PROXY_HOPS:-0}
+    ports: ["127.0.0.1:3000:3000"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on: { api: { condition: service_healthy } }
+
+  worker:
+    <<: *app
+    entrypoint: ["celery", "-A", "talentlens.workers.tasks", "worker", "--loglevel=INFO",
+                 "--concurrency=4"]
+    environment:
+      <<: *app-env
+      TL_WORKER_METRICS_PORT: "9100"   # internal network only: no host port
+
+  beat:  # schedules the nightly retention purge
+    <<: *app
+    entrypoint: ["celery", "-A", "talentlens.workers.tasks", "beat", "--loglevel=INFO",
+                 "--schedule=/tmp/celerybeat-schedule"]
+
+  # --- observability profile -------------------------------------------------------------
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.5.0
+    environment:
+      TL_METRICS_TOKEN: ${TL_METRICS_TOKEN}
+    # /metrics needs the bearer token; Prometheus reads it from a file, written to tmpfs here
+    # so the token never lands in the image, the config or a volume.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        printf %s "$$TL_METRICS_TOKEN" > /tmp/metrics-token &&
+        exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml
+        --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=15d
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    tmpfs: [/tmp]
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: [prometheus]
+
+  jaeger:  # receives OTLP traces; set TL_OTEL_ENDPOINT=http://jaeger:4318 in .env
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.9.0
+    ports: ["127.0.0.1:16686:16686"]
+
+volumes:
+  pgdata:
+  miniodata:
+  promdata:

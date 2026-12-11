@@ -1,0 +1,20 @@
+Priya Sharma
+priya.sharma@example.com | +1 555 195 4582 | linkedin.com/in/priyasharma
+
+Summary
+Backend Engineer with 4 years of experience shipping production systems.
+
+Experience
+Backend Engineer, Kitefin | Jan 2024 - Present
+- Shipped the order API using PostgreSQL and REST APIs, for 6M monthly users
+- Owned the order API using containerized and GitHub Actions, cutting p95 latency by 58%
+- Implemented the billing service using AWS, cutting p95 latency by 54%
+Backend Engineer, Bluepeak | Jan 2021 - Dec 2023
+- Built the billing service using Python and Terraform, cutting p95 latency by 17%
+- Owned the payment ledger using k8s and database design, with 30% fewer incidents
+
+Skills
+Python, REST APIs, Postgres, schema design, containerized, EKS, GitHub Actions, Terraform, AWS
+
+Education
+B.S. Computer Science, City College, 2015

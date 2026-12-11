@@ -1,0 +1,20 @@
+Dmitri Larsen
+dmitri.larsen@example.com | +1 555 279 4289 | linkedin.com/in/dmitrilarsen
+
+Summary
+Frontend Engineer with 5 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Veridian Systems | Jan 2024 - Present
+- Implemented the design system using Next.js and SCSS, for 7M monthly users
+- Owned the checkout flow using Zustand and Figma, reducing costs by 55%
+- Shipped the design system using mobile-first and HTML5, improving conversion by 13%
+Frontend Engineer, Orbital Commerce | Jan 2020 - Dec 2023
+- Shipped the analytics dashboard using TS and React.js, cutting p95 latency by 37%
+- Re-architected the onboarding wizard using Vitest and a11y, for 2M monthly users
+
+Skills
+React.js, TS, HTML5, SCSS, mobile-first, Zustand, Vitest, a11y, Next.js, Figma
+
+Education
+B.S. Computer Science, City College, 2015

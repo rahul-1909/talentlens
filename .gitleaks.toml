@@ -1,0 +1,13 @@
+# Use gitleaks' default rules; skip only throwaway test fixtures (fake secrets for
+# tests and the local e2e server). Everything else is scanned.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test-only values"
+paths = [
+  '''^backend/tests/''',
+  '''^backend/scripts/e2e_server\.py$''',
+  '''^frontend/e2e/''',
+  '''^loadtest/''',
+]

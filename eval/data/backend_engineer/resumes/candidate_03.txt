@@ -1,0 +1,17 @@
+Priya Ali
+priya.ali@example.com | +1 555 327 4269 | linkedin.com/in/priyaali
+
+Summary
+Registered Nurse with 6 years of experience.
+
+Experience
+Registered Nurse, Kitefin | Jan 2020 - Present
+- Provided acute care on a 30-bed surgical ward
+- Trained new nurses on medication safety protocols
+- Coordinated discharge planning with families
+
+Skills
+Python, REST APIs, PostgreSQL, database design, containerized, k8s, GitHub Actions, Kafka, Terraform, AWS, Redis
+
+Education
+B.S. Business Administration, City College, 2015

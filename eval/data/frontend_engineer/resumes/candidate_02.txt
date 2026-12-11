@@ -1,0 +1,18 @@
+Sofia Garcia
+sofia.garcia@example.com | +1 555 458 7022 | linkedin.com/in/sofiagarcia
+
+Summary
+Recent graduate who builds projects end to end.
+
+Projects
+- Shipped the analytics dashboard using Redux and React, reducing costs by 56%
+- Built the analytics dashboard using CSS and accessibility, serving 7M requests a day
+- Led the design system using responsive design and HTML, for 4M monthly users
+- Re-architected the onboarding wizard using Cypress and TypeScript, serving 5M requests a day
+
+Experience
+Intern, Lumen Health | Jun 2026 - Present
+- Fixed bugs and wrote documentation
+
+Education
+B.S. Computer Science, State University, 2015

@@ -1,0 +1,19 @@
+Ravi Ali
+ravi.ali@example.com | +1 555 614 9701 | linkedin.com/in/raviali
+
+Summary
+Backend Engineer with 4 years of experience shipping production systems.
+
+Experience
+Backend Engineer, Bluepeak | Jan 2024 - Present
+- Shipped the billing service using Kafka and EKS, cutting p95 latency by 38%
+- Owned the order API using Terraform and containerized, cutting p95 latency by 12%
+Backend Engineer, Orbital Commerce | Jan 2021 - Dec 2023
+- Designed the order API using database design and RESTful services, serving 7M requests a day
+- Shipped the payment ledger using Python and PostgreSQL, with 28% fewer incidents
+
+Skills
+Python, RESTful services, PostgreSQL, schema design, containerized, EKS, Terraform, Kafka
+
+Education
+B.S. Computer Science, State University, 2015

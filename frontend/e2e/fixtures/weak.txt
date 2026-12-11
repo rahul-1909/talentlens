@@ -1,0 +1,9 @@
+Sam Lee
+sam.lee@example.com
+
+Experience
+Store Manager, Retail Co (2015 - 2025)
+- Managed a team of 12 and a weekly budget.
+
+Skills
+Python, PostgreSQL, Docker, REST APIs, Kubernetes, Excel

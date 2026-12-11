@@ -1,0 +1,20 @@
+Dmitri Ivanova
+dmitri.ivanova@example.com | +1 555 653 2320 | linkedin.com/in/dmitriivanova
+
+Summary
+Machine Learning Engineer with 4 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Veridian Systems | Jan 2024 - Present
+- Implemented the search reranker using scikit-learn and PyTorch, improving conversion by 36%
+- Led the search reranker using MLflow and TensorFlow, improving conversion by 26%
+- Led the product classifier using neural networks and machine learning, with 46% fewer incidents
+Machine Learning Engineer, Veridian Systems | Jan 2021 - Dec 2023
+- Implemented the search reranker using data preprocessing and RAG, reducing costs by 31%
+- Re-architected the search reranker using Python and natural language processing, reducing costs by 54%
+
+Skills
+Python, PyTorch, neural networks, NLP, data preprocessing, MLOps, machine learning, Keras, RAG, scikit-learn
+
+Education
+B.S. Computer Science, Institute of Technology, 2015

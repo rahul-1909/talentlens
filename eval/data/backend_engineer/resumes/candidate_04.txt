@@ -1,0 +1,17 @@
+Aarav Garcia
+aarav.garcia@example.com | +1 555 998 5279 | linkedin.com/in/aaravgarcia
+
+Summary
+Retail Store Manager with 8 years of experience.
+
+Experience
+Retail Store Manager, Kitefin | Jan 2018 - Present
+- Managed a team of 14 associates and weekly scheduling
+- Grew quarterly sales 12% through merchandising changes
+- Handled inventory audits and vendor relationships
+
+Skills
+Python, REST APIs, Postgres, schema design, containerized, k8s, CI/CD, Kafka, Terraform, AWS, Redis
+
+Education
+B.S. Business Administration, National University, 2015

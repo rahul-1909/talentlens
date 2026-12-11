@@ -1,0 +1,18 @@
+Lakshmi Martin
+lakshmi.martin@example.com | +1 555 251 8041 | linkedin.com/in/lakshmimartin
+
+Summary
+Software engineer with 6 years of experience.
+
+Experience
+Software Engineer, Tessellate | Jan 2023 - Present
+- Shipped the payment ledger using Figma and CSS, for 2M monthly users
+- Shipped the billing service using TypeScript, improving conversion by 54%
+Software Engineer, Bluepeak | Jan 2019 - Dec 2022
+- Built the notification service using Jest and React, serving 7M requests a day
+
+Skills
+React, TypeScript, CSS, Figma, Jest
+
+Education
+B.S. Computer Science, National University, 2015

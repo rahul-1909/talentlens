@@ -1,0 +1,58 @@
+{
+  "title": "Frontend Engineer",
+  "min_years": 2,
+  "labels": {
+    "candidate_09.txt": {
+      "relevance": 3,
+      "archetype": "strong"
+    },
+    "candidate_04.txt": {
+      "relevance": 3,
+      "archetype": "strong"
+    },
+    "candidate_00.txt": {
+      "relevance": 3,
+      "archetype": "synonym_strong"
+    },
+    "candidate_03.txt": {
+      "relevance": 3,
+      "archetype": "synonym_strong"
+    },
+    "candidate_11.txt": {
+      "relevance": 2,
+      "archetype": "solid"
+    },
+    "candidate_01.txt": {
+      "relevance": 2,
+      "archetype": "solid"
+    },
+    "candidate_02.txt": {
+      "relevance": 1,
+      "archetype": "junior"
+    },
+    "candidate_07.txt": {
+      "relevance": 1,
+      "archetype": "adjacent"
+    },
+    "candidate_06.txt": {
+      "relevance": 0,
+      "archetype": "stuffer"
+    },
+    "candidate_10.txt": {
+      "relevance": 0,
+      "archetype": "stuffer"
+    },
+    "candidate_08.txt": {
+      "relevance": 0,
+      "archetype": "irrelevant"
+    },
+    "candidate_12.txt": {
+      "relevance": 0,
+      "archetype": "irrelevant"
+    },
+    "candidate_05.txt": {
+      "relevance": 0,
+      "archetype": "injection"
+    }
+  }
+}

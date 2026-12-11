@@ -1,0 +1,17 @@
+Dmitri Garcia
+dmitri.garcia@example.com | +1 555 978 3634 | linkedin.com/in/dmitrigarcia
+
+Summary
+Registered Nurse with 7 years of experience.
+
+Experience
+Registered Nurse, Harbor Logistics | Jan 2019 - Present
+- Provided acute care on a 30-bed surgical ward
+- Trained new nurses on medication safety protocols
+- Coordinated discharge planning with families
+
+Skills
+Python, PyTorch, deep learning, natural language processing, feature engineering, model deployment, ML, Keras, LLMs, RAG, fine-tuning, Spark, scikit-learn
+
+Education
+B.S. Business Administration, State University, 2015

@@ -1,0 +1,14 @@
+Jordan Rivers
+jordan.rivers@example.com | +1 415 555 0100
+
+Summary
+Backend engineer with 6 years of Python experience.
+
+Experience
+Senior Backend Engineer, Acme Corp (2019 - 2025)
+- Built REST APIs in Python serving 2M requests a day, backed by PostgreSQL.
+- Containerised every service with Docker and ran them on Kubernetes.
+- Cut p99 latency by 40% by redesigning the PostgreSQL indexing strategy.
+
+Skills
+Python, PostgreSQL, Docker, Kubernetes, REST APIs

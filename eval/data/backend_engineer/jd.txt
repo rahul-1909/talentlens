@@ -1,0 +1,19 @@
+Backend Engineer, Payments Platform
+
+About the team
+We run the APIs that move money for 4 million small businesses.
+
+What you will do
+- Design and own high-throughput services
+- Improve reliability and on-call health
+
+Requirements
+- 3+ years building production REST APIs in Python
+- PostgreSQL and database design
+- Docker and Kubernetes in production
+- CI/CD pipelines
+
+Nice to have
+- Kafka or another event streaming system
+- Terraform and AWS
+- Redis

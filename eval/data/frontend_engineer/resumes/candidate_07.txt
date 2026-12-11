@@ -1,0 +1,18 @@
+Priya Nguyen
+priya.nguyen@example.com | +1 555 261 1815 | linkedin.com/in/priyanguyen
+
+Summary
+Software engineer with 5 years of experience.
+
+Experience
+Software Engineer, Orbital Commerce | Jan 2024 - Present
+- Built the onboarding wizard using Redis and Docker, reducing costs by 25%
+- Built the analytics dashboard using Python, serving 1M requests a day
+Software Engineer, Kitefin | Jan 2020 - Dec 2023
+- Owned the analytics dashboard using Django and PostgreSQL, reducing costs by 55%
+
+Skills
+Python, Django, PostgreSQL, Docker, Redis
+
+Education
+B.S. Computer Science, Institute of Technology, 2015

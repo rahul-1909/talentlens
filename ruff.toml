@@ -1,0 +1,16 @@
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101"]  # asserts are fine
+
+[lint.per-file-ignores]
+"backend/tests/*" = ["S"]
+"eval/*" = ["S311", "E402"]  # synthetic data uses random; eval adds itself to sys.path
+"loadtest/*" = ["S311", "S603"]  # random traffic; starts its own test server
+"backend/scripts/*" = ["S603"]
+"docs/*" = ["S603"]  # make_demo_gif.py runs ffmpeg  # test-only server launcher
+
+[lint.isort]
+known-first-party = ["talentlens"]

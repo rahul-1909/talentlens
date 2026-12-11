@@ -1,0 +1,20 @@
+Tariq Larsen
+tariq.larsen@example.com | +1 555 219 3290 | linkedin.com/in/tariqlarsen
+
+Summary
+Frontend Engineer with 5 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Bluepeak | Jan 2024 - Present
+- Led the onboarding wizard using React.js and HTML5, with 59% fewer incidents
+- Led the checkout flow using Vitest and mobile-first, for 4M monthly users
+- Designed the analytics dashboard using TS and a11y, cutting p95 latency by 37%
+Frontend Engineer, Harbor Logistics | Jan 2020 - Dec 2023
+- Shipped the checkout flow using Zustand and SCSS, improving conversion by 51%
+- Owned the onboarding wizard using GraphQL and Next.js, cutting p95 latency by 55%
+
+Skills
+React.js, TS, HTML5, SCSS, mobile-first, Zustand, Vitest, a11y, Next.js, GraphQL
+
+Education
+B.S. Computer Science, State University, 2015

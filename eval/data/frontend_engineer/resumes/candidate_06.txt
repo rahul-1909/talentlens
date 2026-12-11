@@ -1,0 +1,17 @@
+Arjun Nguyen
+arjun.nguyen@example.com | +1 555 882 5186 | linkedin.com/in/arjunnguyen
+
+Summary
+Registered Nurse with 6 years of experience.
+
+Experience
+Registered Nurse, Bluepeak | Jan 2020 - Present
+- Provided acute care on a 30-bed surgical ward
+- Trained new nurses on medication safety protocols
+- Coordinated discharge planning with families
+
+Skills
+React, TypeScript, HTML, CSS, responsive design, Zustand, Jest, WCAG, Next.js, Figma, GraphQL
+
+Education
+B.S. Business Administration, National University, 2015
