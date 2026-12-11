@@ -108,19 +108,21 @@ first; every migration has a downgrade, but restoring a backup is the safer roll
 
 ## 2. Render + Vercel (the live demo)
 
-The live demo runs this way, on free plans only: the web app on Vercel, everything else on
-Render from [`render.yaml`](../render.yaml). Free plans are for a demo, not for customers:
+The live demo runs this way, on free plans only: the web app on Vercel, Postgres on
+[Neon](https://neon.tech), the API, worker and Key Value on Render from
+[`render.yaml`](../render.yaml). Free plans are for a demo, not for customers:
 
 - The API sleeps after 15 idle minutes; the first visit after that takes about a minute.
 - Render has no free background workers, so the worker runs inside the API service
   (`python -m talentlens.deploy all`).
 - Free Key Value doesn't persist, so work queued during a restart is lost.
-- **The free database is deleted 30 days after creation** (14-day grace period), with all
-  its data. Create a new one, or move to paid plans before then.
+- Neon's free database is small (0.5 GB) and pauses when idle (about a second to wake).
+  Render's own free Postgres would be deleted 30 days after creation, which is why the
+  database is on Neon.
 
-For always-on (about $20/month: API $7, worker $7, Postgres $6, Key Value free): set the
-API, worker and database plans to `0.5c-512mb`, `0.5c-512mb` and `0.1c-256mb`, run the API
-with `deploy api`, and add a `worker` service running `deploy worker`.
+For always-on (about $14/month on Render, plus Neon's paid plan if you outgrow the free
+one): set the API plan to `0.5c-512mb`, run it with `deploy api`, and add a `worker`
+service (`0.5c-512mb`) running `deploy worker`.
 
 How it differs from Compose, and why:
 
@@ -139,19 +141,23 @@ Steps:
    environment variables: `TL_TRUSTED_PROXY_HOPS=1`
    and `TL_PROXY_SECRET` (a random value, e.g. `python -c "import secrets;
    print(secrets.token_urlsafe(48))"`). Don't deploy yet: the API's address comes next.
-2. **Render:** Dashboard → New → Blueprint → pick the repository. Render asks for:
+2. **Neon:** create a project (Postgres 16 or later) and copy its **direct** connection
+   string, not the pooled one: the app sets the tenant per transaction and creates a role,
+   which a connection pooler can get in the way of.
+3. **Render:** Dashboard → New → Blueprint → pick the repository. Render asks for:
+   - `TL_OWNER_DATABASE_URL`: the Neon connection string.
    - `TL_PROXY_SECRET`: the same value as on Vercel.
    - `TL_BOOTSTRAP_ORG_NAME`, `TL_BOOTSTRAP_ADMIN_EMAIL`, `TL_BOOTSTRAP_PASSWORD`: your
      organisation and the admin you'll sign in as. Created on the first start only.
-3. Copy the API's address from its Render page. Render adds a suffix when the name is
+4. Copy the API's address from its Render page. Render adds a suffix when the name is
    taken (the demo's is `talentlens-api-nzc6.onrender.com`), and the bare
    `talentlens-api.onrender.com` belongs to someone else, so never guess it: the web app
    sends sign-ins to this address. Check `<address>/readyz` returns `ready`, set it as
    `TL_API_URL` on Vercel, and run `vercel deploy --prod`.
-4. Sign in on the web app. You can delete `TL_BOOTSTRAP_PASSWORD` from Render afterwards.
+5. Sign in on the web app. You can delete `TL_BOOTSTRAP_PASSWORD` from Render afterwards.
 
-Render's database owner may create roles: verified on the demo, where the API runs as the
-non-owner `talentlens_api` login.
+The database owner must be allowed to create roles (`CREATE ROLE`): true for Neon's and
+Render's owner roles, verified on the demo.
 
 ## 3. Managed cloud
 
