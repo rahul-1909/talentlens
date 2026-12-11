@@ -708,3 +708,33 @@ def test_deploy_builds_the_app_role_url_from_the_owner_url():
         "@dpg-abc.internal:5432/talentlens"
     )
     assert "owner" not in url
+
+
+def test_first_org_bootstrap_runs_only_once_and_only_when_configured(client, monkeypatch):
+    import subprocess
+
+    from talentlens import deploy
+    from talentlens.db.models import Organization
+    from talentlens.db.session import get_sessionmaker
+
+    calls = []
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    for k in ("TL_BOOTSTRAP_ORG_NAME", "TL_BOOTSTRAP_ADMIN_EMAIL", "TL_BOOTSTRAP_PASSWORD"):
+        monkeypatch.delenv(k, raising=False)
+    deploy.bootstrap_first_org()  # nothing configured
+    assert calls == []
+
+    monkeypatch.setenv("TL_BOOTSTRAP_ORG_NAME", "Acme")
+    monkeypatch.setenv("TL_BOOTSTRAP_ADMIN_EMAIL", "admin@acme.example")
+    monkeypatch.setenv("TL_BOOTSTRAP_PASSWORD", "a-long-operator-chosen-password")
+    with get_sessionmaker()() as s:
+        empty = s.query(Organization).count() == 0
+    if empty:
+        deploy.bootstrap_first_org()
+        assert calls[0][:2] == ["talentlens", "create-org"]
+        calls.clear()
+        with get_sessionmaker()() as s:
+            s.add(Organization(name="Acme"))
+            s.commit()
+    deploy.bootstrap_first_org()  # an organisation exists: never create another
+    assert calls == []

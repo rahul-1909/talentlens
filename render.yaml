@@ -1,7 +1,8 @@
-# Render Blueprint: API, worker, Postgres and Key Value (Redis) for TalentLens.
-# The web app runs on Vercel (frontend/), calling the API server-side.
-# Cost at the plans below: about $20/month (API $7, worker $7, Postgres $6, Key Value free).
-# Set the API's plan to "free" to save $7: it then sleeps after 15 idle minutes.
+# Render Blueprint for TalentLens: API (with the worker inside it), Postgres and Key Value.
+# All free plans, no card needed. The web app runs on Vercel (frontend/).
+# Free-plan limits: the API sleeps after 15 idle minutes (about a minute to wake), the free
+# Key Value doesn't persist (queued work is lost on restart), and the FREE DATABASE IS
+# DELETED 30 days after creation (14-day grace). For always-on: see docs/DEPLOY.md.
 # Setup and what to paste where: docs/DEPLOY.md, "Render + Vercel".
 
 envVarGroups:
@@ -24,7 +25,7 @@ envVarGroups:
 
 databases:
   - name: talentlens-db
-    plan: 0.1c-256mb
+    plan: free
     databaseName: talentlens
     user: talentlens
     postgresMajorVersion: "16"
@@ -40,11 +41,12 @@ services:
   - type: web
     name: talentlens-api
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
-    # Migrates as the database owner, ensures the non-owner app role, runs the API as it.
-    dockerCommand: python -m talentlens.deploy api
+    # Migrates as the database owner, ensures the non-owner app role, creates the first
+    # organisation if asked, then runs the API and the worker as the app role.
+    dockerCommand: python -m talentlens.deploy all
     healthCheckPath: /readyz
     envVars:
       - fromGroup: talentlens-shared
@@ -58,19 +60,10 @@ services:
         value: "1"
       - key: TL_PROXY_SECRET # same value as on Vercel; prompted for when you create the Blueprint
         sync: false
-
-  - type: worker
-    name: talentlens-worker
-    runtime: docker
-    plan: 0.5c-512mb
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    dockerCommand: python -m talentlens.deploy worker
-    envVars:
-      - fromGroup: talentlens-shared
-      - key: TL_OWNER_DATABASE_URL
-        fromDatabase: { name: talentlens-db, property: connectionString }
-      - key: TL_BROKER_URL
-        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }
-      - key: TL_REDIS_URL
-        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }
+      # First organisation and admin, created on the first start (free plans have no Shell).
+      - key: TL_BOOTSTRAP_ORG_NAME
+        sync: false
+      - key: TL_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: TL_BOOTSTRAP_PASSWORD # your admin password; you type it into Render
+        sync: false

@@ -5,7 +5,7 @@ returns a ranked shortlist where every score is broken down and backed by quotes
 resume. Names stay hidden until a person shortlists on the merits, manipulation attempts are
 caught, and a human makes every decision.
 
-**Live:** [talentlens-screening.vercel.app](https://talentlens-screening.vercel.app) (web app on Vercel; API, worker and database on Render: see [deploy guide](docs/DEPLOY.md#2-render--vercel-the-live-demo)).
+**Live:** [talentlens-screening.vercel.app](https://talentlens-screening.vercel.app) (web app on Vercel; API, worker and database on Render's free plans, so the first visit after a quiet spell takes about a minute: see [deploy guide](docs/DEPLOY.md#2-render--vercel-the-live-demo)).
 
 ![Creating a job, uploading 13 resumes, the blind ranking, a candidate's evidence, a flagged manipulation attempt, a human shortlist and the audit log](docs/images/demo.gif)
 
