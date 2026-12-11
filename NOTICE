@@ -1,0 +1,7 @@
+TalentLens
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project began as an upgrade of "AI Recruitment Agent Team" from
+awesome-llm-apps by Shubham Saboo (https://github.com/Shubhamsaboo/awesome-llm-apps),
+licensed under the Apache License, Version 2.0. That project's files are kept,
+unmodified, in original/ for comparison. Everything outside original/ is new code.

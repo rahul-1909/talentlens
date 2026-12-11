@@ -1,0 +1,13 @@
+{$TL_DOMAIN} {
+	encode zstd gzip
+	# Caddy appends the connecting client's address to X-Forwarded-For; the web app trusts
+	# exactly one hop (TL_TRUSTED_PROXY_HOPS=1).
+	reverse_proxy web:3000
+	request_body {
+		max_size 60MB
+	}
+	log {
+		output stdout
+		format json
+	}
+}

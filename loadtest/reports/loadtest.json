@@ -1,0 +1,31 @@
+{
+  "batch": {
+    "resumes": 500,
+    "zip_kb": 257,
+    "seconds": 3.0,
+    "ms_per_resume": 5.9,
+    "target_seconds": 600,
+    "passed": true
+  },
+  "reads": {
+    "clients": 32,
+    "seconds": 20.1,
+    "requests": 3433,
+    "rps": 170.7,
+    "error_rate": 0.0,
+    "failures": {},
+    "ranking": {
+      "count": 2754,
+      "p50_ms": 171.2,
+      "p95_ms": 375.0,
+      "p99_ms": 607.6
+    },
+    "candidate": {
+      "count": 679,
+      "p50_ms": 118.4,
+      "p95_ms": 179.6,
+      "p99_ms": 346.2
+    }
+  },
+  "setup": "1 API process, scoring in-process, SQLite, no AI judge"
+}

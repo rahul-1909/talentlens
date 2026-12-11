@@ -1,0 +1,20 @@
+Wei Ivanova
+wei.ivanova@example.com | +1 555 722 3430 | linkedin.com/in/weiivanova
+
+Summary
+Frontend Engineer with 5 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Bluepeak | Jan 2024 - Present
+- Led the checkout flow using React and Jest, improving conversion by 40%
+- Built the onboarding wizard using Next.js and mobile-first, reducing costs by 21%
+- Shipped the design system using GraphQL, with 47% fewer incidents
+Frontend Engineer, Quantia | Jan 2020 - Dec 2023
+- Shipped the analytics dashboard using TypeScript and HTML, improving conversion by 58%
+- Implemented the checkout flow using CSS and Redux, improving conversion by 18%
+
+Skills
+React, TypeScript, HTML, SCSS, mobile-first, Zustand, Jest, Next.js, GraphQL
+
+Education
+B.S. Computer Science, National University, 2015

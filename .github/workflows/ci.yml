@@ -1,0 +1,86 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  secrets:  # fails the build if a credential is committed, anywhere in history
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Scan for committed secrets
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 git /repo --redact --no-banner --exit-code 1
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { python: ["3.11", "3.12"] }
+    services:
+      postgres:  # real Postgres for the row-level security tests
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: talentlens_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      TL_TEST_PG_URL: postgresql+psycopg://postgres:postgres@localhost:5432/talentlens_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e "backend[server,dev]"
+      - name: Lint (includes bandit-style security rules via ruff S)
+        run: ruff check backend eval loadtest docs && ruff format --check backend eval loadtest docs
+      - name: Migrations match the models
+        run: cd backend && TL_DATABASE_URL=sqlite:///ci.db alembic upgrade head && TL_DATABASE_URL=sqlite:///ci.db alembic check
+      - name: Tests (unit, API, Postgres RLS)
+        run: cd backend && pytest
+      - name: Dependency vulnerability audit
+        run: pip install pip-audit && pip-audit --skip-editable
+      - name: Eval gate (blocks merge if quality or fairness regresses)
+        run: python eval/run_eval.py --gate
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=high
+      - name: Typecheck and production build
+        run: npx next typegen && npm run typecheck && npm run build
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: End-to-end tests (real API, production build, Chromium)
+        run: |
+          pip install -e "../backend[server]"
+          npx playwright install --with-deps chromium
+          TL_PYTHON=python npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: frontend/playwright-report, retention-days: 7 }
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [test, web]
+    strategy:
+      matrix: { app: [backend, frontend] }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t talentlens-${{ matrix.app }}:ci ${{ matrix.app }}
+      - name: Scan the image for known vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: talentlens-${{ matrix.app }}:ci
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          ignore-unfixed: true

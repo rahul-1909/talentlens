@@ -1,0 +1,20 @@
+Ravi Kowalski
+ravi.kowalski@example.com | +1 555 204 5941 | linkedin.com/in/ravikowalski
+
+Summary
+Machine Learning Engineer with 3 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Northwind Labs | Jan 2025 - Present
+- Re-architected the search reranker using natural language processing and torch, cutting p95 latency by 39%
+- Led the recommendation model using Python and neural networks, with 46% fewer incidents
+- Shipped the search reranker using scikit-learn and MLflow, improving conversion by 48%
+Machine Learning Engineer, Harbor Logistics | Jan 2022 - Dec 2024
+- Designed the search reranker using feature engineering and Keras, for 7M monthly users
+- Shipped the search reranker using LLMs and ML, reducing costs by 27%
+
+Skills
+Python, torch, neural networks, natural language processing, feature engineering, MLflow, ML, Keras, scikit-learn, LLMs
+
+Education
+B.S. Computer Science, National University, 2015

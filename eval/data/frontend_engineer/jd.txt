@@ -1,0 +1,16 @@
+Frontend Engineer, Design Systems
+
+What you will do
+- Build the component library used by every product team
+
+What you'll need
+- 2+ years with React and TypeScript
+- HTML and CSS, responsive design
+- State management (Redux or similar)
+- Frontend testing
+- Accessibility (WCAG)
+
+Nice to have
+- Next.js
+- Figma
+- GraphQL

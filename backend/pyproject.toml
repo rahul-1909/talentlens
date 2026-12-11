@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talentlens"
+version = "0.1.0"
+description = "Explainable, fair, evidence-grounded AI resume screening."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pypdf>=4.2",
+    "python-docx>=1.1",
+    "scikit-learn>=1.5",
+    "numpy>=1.26",
+    "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+# The web platform: API, database, workers, storage. The CLI and eval need none of it.
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "email-validator>=2.1",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "celery[redis]>=5.4",
+    "pyjwt>=2.9",
+    "argon2-cffi>=23.1",
+    "boto3>=1.34",
+    "redis>=5",
+    "opentelemetry-sdk>=1.27",
+    "opentelemetry-exporter-otlp-proto-http>=1.27",
+    "opentelemetry-instrumentation-fastapi>=0.48b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.48b0",
+    "opentelemetry-instrumentation-celery>=0.48b0",
+]
+dev = ["pytest>=8", "ruff>=0.5", "reportlab>=4", "httpx>=0.27", "fakeredis>=2.23"]
+
+[project.scripts]
+talentlens = "talentlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["talentlens*"]
+
+[tool.setuptools.package-data]
+talentlens = ["core/data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

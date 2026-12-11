@@ -1,0 +1,19 @@
+Priya Johnson
+priya.johnson@example.com | +1 555 845 6559 | linkedin.com/in/priyajohnson
+
+Summary
+Backend Engineer with 5 years of experience shipping production systems.
+
+Experience
+Backend Engineer, Harbor Logistics | Jan 2024 - Present
+- Built the notification service using PostgreSQL and Kafka, improving conversion by 47%
+- Led the billing service using RESTful services and Redis, serving 1M requests a day
+Backend Engineer, Tessellate | Jan 2020 - Dec 2023
+- Led the payment ledger using Python and Kubernetes, serving 8M requests a day
+- Re-architected the order API using containerized and schema design, improving conversion by 56%
+
+Skills
+Python, RESTful services, PostgreSQL, database design, Docker, EKS, Kafka, Redis
+
+Education
+B.S. Computer Science, State University, 2015

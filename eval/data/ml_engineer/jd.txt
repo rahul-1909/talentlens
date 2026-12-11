@@ -1,0 +1,16 @@
+Machine Learning Engineer, Search Relevance
+
+About the role
+You will train and ship ranking and language models used by millions of shoppers.
+
+Requirements
+- 2+ years of hands-on machine learning experience
+- Python, PyTorch or TensorFlow
+- Deep learning for NLP
+- Data preprocessing and feature engineering at scale
+- MLOps: deploying and monitoring models in production
+
+Preferred qualifications
+- LLMs, RAG and fine-tuning
+- Spark
+- scikit-learn

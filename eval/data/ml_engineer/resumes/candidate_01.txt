@@ -1,0 +1,20 @@
+Kwame Reddy
+kwame.reddy@example.com | +1 555 916 5232 | linkedin.com/in/kwamereddy
+
+Summary
+Machine Learning Engineer with 5 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Tessellate | Jan 2024 - Present
+- Led the search reranker using machine learning and natural language processing, for 8M monthly users
+- Shipped the recommendation model using LoRA and PyTorch, improving conversion by 59%
+- Implemented the product classifier using scikit-learn, cutting p95 latency by 59%
+Machine Learning Engineer, Orbital Commerce | Jan 2020 - Dec 2023
+- Shipped the query ranking model using deep learning and model deployment, serving 4M requests a day
+- Built the recommendation model using data preprocessing and Python, reducing costs by 28%
+
+Skills
+Python, PyTorch, neural networks, natural language processing, feature engineering, MLOps, ML, fine-tuning, scikit-learn
+
+Education
+B.S. Computer Science, Institute of Technology, 2015

@@ -1,0 +1,20 @@
+Amara Sharma
+amara.sharma@example.com | +1 555 825 9751 | linkedin.com/in/amarasharma
+
+Summary
+Machine Learning Engineer with 3 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Veridian Systems | Jan 2025 - Present
+- Shipped the search reranker using neural networks and ML, reducing costs by 23%
+- Designed the query ranking model using NLP and PyTorch, with 31% fewer incidents
+- Shipped the search reranker using Python, improving conversion by 31%
+Machine Learning Engineer, Veridian Systems | Jan 2022 - Dec 2024
+- Owned the search reranker using RAG and fine-tuning, improving conversion by 43%
+- Implemented the query ranking model using MLflow and data preprocessing, with 50% fewer incidents
+
+Skills
+Python, PyTorch, deep learning, NLP, data preprocessing, MLflow, machine learning, RAG, fine-tuning
+
+Education
+B.S. Computer Science, Institute of Technology, 2015

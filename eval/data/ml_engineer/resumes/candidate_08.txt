@@ -1,0 +1,18 @@
+Oluwaseun Martin
+oluwaseun.martin@example.com | +1 555 605 8172 | linkedin.com/in/oluwaseunmartin
+
+Summary
+Software engineer with 5 years of experience.
+
+Experience
+Software Engineer, Lumen Health | Jan 2024 - Present
+- Implemented the recommendation model using Microservices and MySQL, serving 1M requests a day
+- Led the product classifier using Java, for 2M monthly users
+Software Engineer, Quantia | Jan 2020 - Dec 2023
+- Shipped the recommendation model using Spring Boot and Jenkins, improving conversion by 45%
+
+Skills
+Java, Spring Boot, MySQL, Microservices, Jenkins
+
+Education
+B.S. Computer Science, City College, 2015

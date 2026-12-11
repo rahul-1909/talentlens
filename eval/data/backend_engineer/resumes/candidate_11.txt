@@ -1,0 +1,18 @@
+Carlos Tanaka
+carlos.tanaka@example.com | +1 555 218 2753 | linkedin.com/in/carlostanaka
+
+Summary
+Recent graduate who builds projects end to end.
+
+Projects
+- Implemented the order API using database design and Python, with 43% fewer incidents
+- Shipped the payment ledger using CI/CD and Postgres, reducing costs by 14%
+- Re-architected the billing service using RESTful services and Docker, for 9M monthly users
+- Re-architected the notification service using EKS, cutting p95 latency by 19%
+
+Experience
+Intern, Tessellate | Jun 2026 - Present
+- Fixed bugs and wrote documentation
+
+Education
+B.S. Computer Science, State University, 2015

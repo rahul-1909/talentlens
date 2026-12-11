@@ -1,0 +1,18 @@
+Chloe Okafor
+chloe.okafor@example.com | +1 555 260 1043 | linkedin.com/in/chloeokafor
+
+Summary
+Recent graduate who builds projects end to end.
+
+Projects
+- Re-architected the product classifier using neural networks and Python, for 2M monthly users
+- Designed the product classifier using PyTorch and TensorFlow, improving conversion by 19%
+- Implemented the product classifier using data preprocessing and MLOps, cutting p95 latency by 15%
+- Re-architected the recommendation model using natural language processing and ML, cutting p95 latency by 41%
+
+Experience
+Intern, Quantia | Jun 2026 - Present
+- Fixed bugs and wrote documentation
+
+Education
+B.S. Computer Science, City College, 2015

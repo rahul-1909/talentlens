@@ -1,0 +1,20 @@
+Mateo Ivanova
+mateo.ivanova@example.com | +1 555 445 7211 | linkedin.com/in/mateoivanova
+
+Summary
+Machine Learning Engineer with 5 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Veridian Systems | Jan 2024 - Present
+- Owned the query ranking model using Spark and natural language processing, serving 1M requests a day
+- Implemented the query ranking model using fine-tuning and feature engineering, improving conversion by 56%
+- Shipped the product classifier using Keras and torch, reducing costs by 18%
+Machine Learning Engineer, Quantia | Jan 2020 - Dec 2023
+- Re-architected the product classifier using ML and neural networks, serving 8M requests a day
+- Implemented the recommendation model using MLflow and Python, serving 2M requests a day
+
+Skills
+Python, torch, neural networks, natural language processing, feature engineering, MLflow, ML, Keras, LoRA, Spark
+
+Education
+B.S. Computer Science, State University, 2015

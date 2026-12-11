@@ -1,0 +1,17 @@
+Kwame Adeyemi
+kwame.adeyemi@example.com | +1 555 470 9167 | linkedin.com/in/kwameadeyemi
+
+Summary
+Hotel Operations Lead with 7 years of experience.
+
+Experience
+Hotel Operations Lead, Northwind Labs | Jan 2019 - Present
+- Ran front desk operations for a 200-room hotel
+- Cut guest complaint resolution time by 30%
+- Managed night audit and staff rotas
+
+Skills
+Python, PyTorch, deep learning, natural language processing, data preprocessing, MLflow, ML, TensorFlow, LLMs, RAG, fine-tuning, Spark, scikit-learn
+
+Education
+B.S. Business Administration, National University, 2015

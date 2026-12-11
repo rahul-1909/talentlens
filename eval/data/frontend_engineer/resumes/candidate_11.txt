@@ -1,0 +1,20 @@
+Priya Ivanova
+priya.ivanova@example.com | +1 555 349 3063 | linkedin.com/in/priyaivanova
+
+Summary
+Frontend Engineer with 3 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Brightpath | Jan 2025 - Present
+- Built the analytics dashboard using Jest and GraphQL, with 28% fewer incidents
+- Owned the design system using Zustand and TypeScript, serving 7M requests a day
+- Re-architected the checkout flow using Next.js, with 26% fewer incidents
+Frontend Engineer, Kitefin | Jan 2022 - Dec 2024
+- Built the checkout flow using React and HTML, reducing costs by 27%
+- Owned the checkout flow using responsive design and SCSS, improving conversion by 35%
+
+Skills
+React, TypeScript, HTML, SCSS, mobile-first, Zustand, Jest, GraphQL, Next.js
+
+Education
+B.S. Computer Science, State University, 2015

@@ -1,0 +1,17 @@
+Aarav Rossi
+aarav.rossi@example.com | +1 555 179 6129 | linkedin.com/in/aaravrossi
+
+Summary
+Hotel Operations Lead with 7 years of experience.
+
+Experience
+Hotel Operations Lead, Veridian Systems | Jan 2019 - Present
+- Ran front desk operations for a 200-room hotel
+- Cut guest complaint resolution time by 30%
+- Managed night audit and staff rotas
+
+Skills
+React, TypeScript, HTML, CSS, mobile-first, Redux, Cypress, accessibility, Next.js, Figma, GraphQL
+
+Education
+B.S. Business Administration, National University, 2015

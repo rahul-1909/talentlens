@@ -1,0 +1,20 @@
+Fatima Mensah
+fatima.mensah@example.com | +1 555 545 3591 | linkedin.com/in/fatimamensah
+
+Summary
+Backend Engineer with 6 years of experience shipping production systems.
+
+Experience
+Backend Engineer, Kitefin | Jan 2023 - Present
+- Owned the billing service using GitHub Actions and schema design, with 45% fewer incidents
+- Built the order API using Redis and Python, cutting p95 latency by 27%
+- Designed the billing service using Kafka, for 9M monthly users
+Backend Engineer, Brightpath | Jan 2019 - Dec 2022
+- Shipped the order API using k8s and RESTful services, improving conversion by 13%
+- Implemented the notification service using containerized and Postgres, cutting p95 latency by 60%
+
+Skills
+Python, RESTful services, Postgres, schema design, containerized, k8s, GitHub Actions, Redis, Kafka
+
+Education
+B.S. Computer Science, Institute of Technology, 2015

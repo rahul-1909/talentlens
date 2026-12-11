@@ -1,0 +1,20 @@
+Mei Okafor
+mei.okafor@example.com | +1 555 390 9445 | linkedin.com/in/meiokafor
+
+Summary
+Machine Learning Engineer with 3 years of experience shipping production systems.
+
+Experience
+Machine Learning Engineer, Harbor Logistics | Jan 2025 - Present
+- Re-architected the search reranker using scikit-learn and neural networks, improving conversion by 52%
+- Led the query ranking model using model deployment and PyTorch, serving 9M requests a day
+- Re-architected the recommendation model using data preprocessing and natural language processing, with 40% fewer incidents
+Machine Learning Engineer, Harbor Logistics | Jan 2022 - Dec 2024
+- Implemented the search reranker using Keras and Python, serving 1M requests a day
+- Re-architected the query ranking model using machine learning and fine-tuning, improving conversion by 20%
+
+Skills
+Python, PyTorch, neural networks, natural language processing, feature engineering, model deployment, ML, TensorFlow, scikit-learn, fine-tuning
+
+Education
+B.S. Computer Science, City College, 2015

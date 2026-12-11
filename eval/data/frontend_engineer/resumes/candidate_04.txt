@@ -1,0 +1,20 @@
+Ravi Smith
+ravi.smith@example.com | +1 555 274 3868 | linkedin.com/in/ravismith
+
+Summary
+Frontend Engineer with 4 years of experience shipping production systems.
+
+Experience
+Frontend Engineer, Orbital Commerce | Jan 2024 - Present
+- Owned the onboarding wizard using mobile-first and React, cutting p95 latency by 40%
+- Owned the onboarding wizard using Next.js and Redux, improving conversion by 48%
+- Designed the checkout flow using HTML and WCAG, serving 6M requests a day
+Frontend Engineer, Veridian Systems | Jan 2021 - Dec 2023
+- Led the analytics dashboard using TypeScript and Cypress, improving conversion by 31%
+- Built the analytics dashboard using Figma and CSS, for 5M monthly users
+
+Skills
+React, TypeScript, HTML, CSS, mobile-first, Zustand, Jest, WCAG, Next.js, Figma
+
+Education
+B.S. Computer Science, City College, 2015
