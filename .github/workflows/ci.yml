@@ -72,6 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [test, web]
     strategy:
+      fail-fast: false # scan both images even if one fails
       matrix: { app: [backend, frontend] }
     steps:
       - uses: actions/checkout@v4
