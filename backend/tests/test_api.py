@@ -643,3 +643,68 @@ def test_monthly_llm_budget_is_enforced_per_organisation(client):
     admin = auth(client, users[Role.ADMIN])
     scored = client.get("/api/v1/audit?action=batch.scored", headers=admin).json()["items"]
     assert scored[0]["detail"]["llm_skipped"] == "monthly_budget"
+
+
+def test_database_file_store_round_trip(client):
+    import uuid as _uuid
+
+    from talentlens.db.models import Organization
+    from talentlens.db.session import get_sessionmaker
+    from talentlens.storage import DbStore, new_key
+
+    with get_sessionmaker()() as s:
+        org = Organization(name="Files Co")
+        s.add(org)
+        s.commit()
+        org_id = org.id
+    store = DbStore()
+    key = new_key(org_id, _uuid.uuid4())
+    store.put(key, b"%PDF-1.7 resume bytes")
+    assert store.get(key) == b"%PDF-1.7 resume bytes"
+    store.delete(key)
+    with pytest.raises(FileNotFoundError):
+        store.get(key)
+    with pytest.raises(ValueError):
+        store.get("../../etc/passwd")
+
+
+def test_client_ip_for_rate_limits_cannot_be_spoofed():
+    from starlette.requests import Request
+
+    from talentlens.api.routers.auth import _client_ip
+
+    def req(headers: dict[str, str]) -> Request:
+        raw = [(k.encode(), v.encode()) for k, v in headers.items()]
+        return Request({"type": "http", "headers": raw, "client": ("10.0.0.9", 1234)})
+
+    public = Settings(proxy_secret="s3cret-shared-with-web", trusted_proxy_hops=1)
+    # The web app vouches for the user's IP with the shared secret.
+    assert (
+        _client_ip(
+            req({"x-tl-client-ip": "203.0.113.7", "x-tl-proxy-key": "s3cret-shared-with-web"}),
+            public,
+        )
+        == "203.0.113.7"
+    )
+    # Without the secret, the header is ignored; the proxy-appended address counts.
+    spoof = {
+        "x-tl-client-ip": "1.1.1.1",
+        "x-tl-proxy-key": "guess",
+        "x-forwarded-for": "6.6.6.6, 198.51.100.4",
+    }
+    assert _client_ip(req(spoof), public) == "198.51.100.4"
+    # Private deployments (compose): the socket peer, as rewritten by uvicorn's proxy headers.
+    assert _client_ip(req(spoof), Settings()) == "10.0.0.9"
+
+
+def test_deploy_builds_the_app_role_url_from_the_owner_url():
+    from talentlens.deploy import app_url, sqlalchemy_url
+
+    owner = "postgres://owner:ownerpw@dpg-abc.internal:5432/talentlens"
+    assert sqlalchemy_url(owner).startswith("postgresql+psycopg://owner:")
+    url = app_url(owner, "p+ss/word=with_symbols-1234567890")
+    assert url == (
+        "postgresql+psycopg://talentlens_api:p%2Bss%2Fword%3Dwith_symbols-1234567890"
+        "@dpg-abc.internal:5432/talentlens"
+    )
+    assert "owner" not in url

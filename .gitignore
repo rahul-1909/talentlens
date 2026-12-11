@@ -20,3 +20,6 @@ demo-login.txt
 test-results/
 playwright-report/
 docs/images/demo/
+deploy-secrets.local.txt
+.vercel/
+frontend/.vercel/

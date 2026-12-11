@@ -106,7 +106,46 @@ docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml \
 The `migrate` service applies new migrations before the API starts. Take a database backup
 first; every migration has a downgrade, but restoring a backup is the safer rollback.
 
-## 2. Managed cloud
+## 2. Render + Vercel (the live demo)
+
+The live demo runs this way: the web app on Vercel, everything else on Render from
+[`render.yaml`](../render.yaml). About $20/month at the plans in the file (API $7, worker
+$7, Postgres $6, Key Value free); set the API's plan to `free` to save $7, at the cost of a
+one-minute wake-up after 15 idle minutes.
+
+How it differs from Compose, and why:
+
+| Concern | Render setup |
+|---|---|
+| One database user (the owner) | `python -m talentlens.deploy api` migrates as the owner, creates the non-owner `talentlens_api` login, and runs the API as it, so row-level security still applies |
+| No shared disk between API and worker | `TL_STORAGE_BACKEND=db`: resume files are rows in Postgres, under the same row-level security |
+| The API has a public URL | The API ignores client-supplied `X-Forwarded-For`; it takes the address Render's proxy appended (`TL_TRUSTED_PROXY_HOPS=1`), or the user's IP from the web app when signed with `TL_PROXY_SECRET` |
+| No separate scheduler | The worker runs the nightly retention purge itself (`celery worker -B`) |
+| Vercel caps request bodies at 4.5 MB | The upload screen sends large selections as several uploads |
+
+Steps:
+
+1. **Vercel** (web app): `cd frontend && vercel link`, then set three production
+   environment variables: `TL_API_URL` (the API's Render URL), `TL_TRUSTED_PROXY_HOPS=1`
+   and `TL_PROXY_SECRET` (a random value, e.g. `python -c "import secrets;
+   print(secrets.token_urlsafe(48))"`). Deploy with `vercel deploy --prod`.
+2. **Render:** Dashboard → New → Blueprint → pick the repository. Render reads
+   `render.yaml`, shows the services and their cost, and asks for `TL_PROXY_SECRET`: paste
+   the same value as on Vercel. Approve.
+3. When the API is live (`/readyz` returns `ready`), open the API service's **Shell** and
+   create the first organisation and admin (the password is prompted for):
+
+   ```bash
+   python -m talentlens.deploy cli create-org --name "Acme" --admin-email admin@acme.example
+   ```
+
+4. If Render gave the API a URL other than `https://talentlens-api.onrender.com`, update
+   `TL_API_URL` on Vercel and redeploy.
+
+Not yet verified: whether Render's database owner may create roles (`CREATE ROLE`). If the
+API's first start fails at "ensure app role", that is the cause; the Render logs show it.
+
+## 3. Managed cloud
 
 The same containers, with the stateful parts handed to managed services:
 

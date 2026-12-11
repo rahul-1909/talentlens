@@ -1,0 +1,76 @@
+# Render Blueprint: API, worker, Postgres and Key Value (Redis) for TalentLens.
+# The web app runs on Vercel (frontend/), calling the API server-side.
+# Cost at the plans below: about $20/month (API $7, worker $7, Postgres $6, Key Value free).
+# Set the API's plan to "free" to save $7: it then sleeps after 15 idle minutes.
+# Setup and what to paste where: docs/DEPLOY.md, "Render + Vercel".
+
+envVarGroups:
+  - name: talentlens-shared
+    envVars:
+      - key: TL_ENV
+        value: prod
+      - key: TL_LOG_LEVEL
+        value: INFO
+      - key: TL_JWT_SECRET
+        generateValue: true
+      - key: TL_METRICS_TOKEN
+        generateValue: true
+      - key: TL_APP_DB_PASSWORD # password of the non-owner role the app runs as
+        generateValue: true
+      - key: TL_STORAGE_BACKEND # resume files in Postgres, under row-level security
+        value: db
+      - key: TL_LLM_PROVIDER # "anthropic" plus ANTHROPIC_API_KEY turns the AI judge on
+        value: none
+
+databases:
+  - name: talentlens-db
+    plan: 0.1c-256mb
+    databaseName: talentlens
+    user: talentlens
+    postgresMajorVersion: "16"
+    ipAllowList: [] # private network only
+
+services:
+  - type: keyvalue
+    name: talentlens-redis
+    plan: free
+    maxmemoryPolicy: noeviction # it's the task queue: never drop keys
+    ipAllowList: [] # private network only
+
+  - type: web
+    name: talentlens-api
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    # Migrates as the database owner, ensures the non-owner app role, runs the API as it.
+    dockerCommand: python -m talentlens.deploy api
+    healthCheckPath: /readyz
+    envVars:
+      - fromGroup: talentlens-shared
+      - key: TL_OWNER_DATABASE_URL
+        fromDatabase: { name: talentlens-db, property: connectionString }
+      - key: TL_BROKER_URL
+        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }
+      - key: TL_REDIS_URL
+        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }
+      - key: TL_TRUSTED_PROXY_HOPS # Render's proxy appends the real client address
+        value: "1"
+      - key: TL_PROXY_SECRET # same value as on Vercel; prompted for when you create the Blueprint
+        sync: false
+
+  - type: worker
+    name: talentlens-worker
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python -m talentlens.deploy worker
+    envVars:
+      - fromGroup: talentlens-shared
+      - key: TL_OWNER_DATABASE_URL
+        fromDatabase: { name: talentlens-db, property: connectionString }
+      - key: TL_BROKER_URL
+        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }
+      - key: TL_REDIS_URL
+        fromService: { type: keyvalue, name: talentlens-redis, property: connectionString }

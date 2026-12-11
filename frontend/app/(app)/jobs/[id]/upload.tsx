@@ -4,9 +4,30 @@ import { useRef, useState } from "react";
 import { api, ApiError, useApi } from "@/lib/api";
 import type { Batch } from "@/lib/types";
 import { Badge, Button, Card, ErrorNote, cx, formatDate } from "@/components/ui";
+import { UploadCloud } from "@/components/icons";
 
 const ACCEPT = ".pdf,.docx,.txt,.zip";
 const MAX_FILES = 200;
+// Serverless hosts cap request bodies (Vercel: 4.5 MB), so a large selection is sent as
+// several uploads. Each becomes its own batch; duplicates are still caught across them.
+const CHUNK_BYTES = 4 * 1024 * 1024;
+
+function chunk(files: File[]): File[][] {
+  const out: File[][] = [];
+  let cur: File[] = [];
+  let size = 0;
+  for (const f of files) {
+    if (cur.length && size + f.size > CHUNK_BYTES) {
+      out.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(f);
+    size += f.size;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
 
 function BatchRow({ b }: { b: Batch }) {
   const running = b.status === "queued" || b.status === "processing";
@@ -46,7 +67,7 @@ export function Upload({ jobId, enabled, onScored }: { jobId: string; enabled: b
   const input = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [drag, setDrag] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<string | false>(false);
   const [error, setError] = useState<ApiError | null>(null);
   const wasRunning = useRef(false);
   const batches = useApi<Batch[]>(`/jobs/${jobId}/batches`, (bs) => {
@@ -62,12 +83,20 @@ export function Upload({ jobId, enabled, onScored }: { jobId: string; enabled: b
   }
 
   async function send() {
-    setBusy(true);
     setError(null);
-    const form = new FormData();
-    for (const f of files) form.append("files", f, f.name);
+    const tooBig = files.filter((f) => f.size > CHUNK_BYTES);
+    if (tooBig.length) {
+      setError(new ApiError(413, `${tooBig.map((f) => f.name).join(", ")}: files over 4 MB can't be uploaded. Split the ZIP or upload PDFs directly.`));
+      return;
+    }
+    const parts = chunk(files);
     try {
-      await api<Batch>(`/jobs/${jobId}/batches`, { method: "POST", body: form });
+      for (const [i, part] of parts.entries()) {
+        setBusy(parts.length > 1 ? `Uploading ${i + 1} of ${parts.length}…` : "Uploading…");
+        const form = new FormData();
+        for (const f of part) form.append("files", f, f.name);
+        await api<Batch>(`/jobs/${jobId}/batches`, { method: "POST", body: form });
+      }
       setFiles([]);
       wasRunning.current = true;
       batches.reload();
@@ -95,10 +124,13 @@ export function Upload({ jobId, enabled, onScored }: { jobId: string; enabled: b
               add(e.dataTransfer.files);
             }}
             className={cx(
-              "flex flex-col items-center justify-center rounded-lg border border-dashed px-6 py-8 text-center transition-colors",
-              drag ? "border-accent bg-accent-soft" : "border-line",
+              "flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-9 text-center transition-colors",
+              drag ? "border-accent bg-accent-soft" : "border-line bg-canvas/50 hover:border-accent/40",
             )}
           >
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
+              <UploadCloud className="h-5 w-5" />
+            </span>
             <p className="text-sm">
               Drop resumes here or{" "}
               <button type="button" className="font-medium text-accent hover:underline" onClick={() => input.current?.click()}>
@@ -118,8 +150,8 @@ export function Upload({ jobId, enabled, onScored }: { jobId: string; enabled: b
                 <Button variant="ghost" onClick={() => setFiles([])}>
                   Clear
                 </Button>
-                <Button onClick={send} disabled={busy}>
-                  {busy ? "Uploading…" : "Upload and score"}
+                <Button onClick={send} disabled={!!busy}>
+                  {busy || "Upload and score"}
                 </Button>
               </div>
             </div>

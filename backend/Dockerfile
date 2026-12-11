@@ -17,6 +17,6 @@ COPY alembic.ini ./
 COPY migrations ./migrations
 USER app
 EXPOSE 8000
-# One image, several roles: compose / Kubernetes pick the entrypoint
-# (talentlens CLI, uvicorn API, celery worker, celery beat, alembic).
-ENTRYPOINT ["talentlens"]
+# One image, several roles: compose, Render or Kubernetes pick the command
+# (uvicorn API, celery worker, celery beat, alembic, `python -m talentlens.deploy ...`).
+CMD ["talentlens", "--help"]
