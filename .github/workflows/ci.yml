@@ -8,7 +8,7 @@ jobs:
   secrets:  # fails the build if a credential is committed, anywhere in history
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: Scan for committed secrets
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 git /repo --redact --no-banner --exit-code 1
@@ -30,7 +30,7 @@ jobs:
     env:
       TL_TEST_PG_URL: postgresql+psycopg://postgres:postgres@localhost:5432/talentlens_test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: "${{ matrix.python }}" }
       - run: pip install -e "backend[server,dev]"
@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: "24", cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: npm ci
@@ -75,7 +75,7 @@ jobs:
       fail-fast: false # scan both images even if one fails
       matrix: { app: [backend, frontend] }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the image
         run: docker build -t talentlens-${{ matrix.app }}:ci ${{ matrix.app }}
       - name: Scan the image for known vulnerabilities
