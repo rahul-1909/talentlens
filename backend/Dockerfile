@@ -9,6 +9,7 @@ COPY talentlens ./talentlens
 RUN pip install --prefix=/install ".[server,anthropic,openai]"
 
 FROM base AS runtime
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 # Non-root user: a compromised parser cannot write outside /app or escalate.
 RUN useradd --create-home --uid 10001 app
 COPY --from=build /install /usr/local
